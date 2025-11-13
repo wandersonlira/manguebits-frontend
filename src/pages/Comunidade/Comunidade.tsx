@@ -69,6 +69,15 @@ function Comunidade() {
     );
   }
 
+  const handlePostLike = (idPost: number, novasCurtidas: number) => {
+  setPosts((prevPosts) =>
+    prevPosts.map((p) =>
+      p.idPost === idPost ? { ...p, curtidas: novasCurtidas } : p
+    )
+  );
+};
+
+
   return (
     <div
       className={`${styles.flex} ${styles["flex-col"]} ${styles["w-full"]} ${styles["bg-green-300"]} ${styles.hidden} ${styles["dvh-full"]} ${styles.fontPixel}`}
@@ -117,6 +126,7 @@ function Comunidade() {
                   comentarios={0}
                   modo="home"
                   idGroup={community.id}
+                  onLike={handlePostLike}
                 />
               ))
             ) : (

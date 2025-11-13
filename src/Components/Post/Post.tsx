@@ -15,6 +15,7 @@ interface PostProps {
   modo?: "home" | "perfilGrupo";
   idGroup: number;
   idPost?: number;
+  onLike?: (idPost: number, novasCurtidas: number) => void; 
 }
 
 function Post({
@@ -28,19 +29,26 @@ function Post({
   modo = "home",
   idGroup,
   idPost,
+  onLike,
 }: PostProps) {
   const [likes, setLikes] = useState(curtidas);
 
-  const handleLike = async () => {
-    try {
-      const updatedLikes = likes + 1;
-      setLikes(updatedLikes);
+const handleLike = async () => {
+  try {
+    // Usa o estado anterior para evitar problemas de concorrência
+    setLikes((prevLikes) => {
+      const updatedLikes = prevLikes + 1;
 
-      await updatePost(idPost!, { curtidas: updatedLikes });
-    } catch (error) {
-      console.error("Erro ao curtir post:", error);
-    }
-  };
+      // Faz o update no backend com o novo valor
+      updatePost(idPost!, {conteudo: post, curtidas: updatedLikes })
+        .catch((error) => console.error("Erro ao atualizar curtidas:", error));
+
+      return updatedLikes;
+    });
+  } catch (error) {
+    console.error("Erro ao curtir post:", error);
+  }
+};
 
   return (
     <div

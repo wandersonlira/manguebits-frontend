@@ -8,6 +8,10 @@ export const retornarPostsDeTodasAsComunidades = () => {
   return api.get(`comunidades/v1/fetchPosts`);
 };
 
-export const updatePost = (idPost: number, data: { curtidas: number }) => {
+export const retornaPostsPorId = (idPost: number) => {
+  return api.get(`comunidades/v1/fetchPosts/${idPost}`);
+};
+
+export const updatePost = (idPost: number, data: { conteudo: string; curtidas: number }) => {
   return api.put(`posts/v1/${idPost}`, data);
 };
